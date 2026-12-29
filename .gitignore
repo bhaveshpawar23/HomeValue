@@ -7,3 +7,6 @@ __pycache__/
 outputs/_runner_status.json
 outputs/_env_probe.json
 outputs/_web_setup_status.json
+
+/PRESENTATION_NOTES.md
+/VIVA_QUESTIONS.md
