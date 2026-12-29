@@ -1,0 +1,44 @@
+{
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cwd": "C:\\Users\\USER\\Downloads\\House Price Prediction",
+  "which_node": "C:\\Program Files\\nodejs\\node.EXE",
+  "which_npm": "C:\\Program Files\\nodejs\\npm.CMD",
+  "which_npx": "C:\\Program Files\\nodejs\\npx.CMD",
+  "node_version": {
+    "rc": 0,
+    "out": "v22.22.0"
+  },
+  "npm_version": {
+    "rc": 0,
+    "out": "10.9.4"
+  },
+  "npm_registry": {
+    "rc": 0,
+    "out": "https://registry.npmjs.org/"
+  },
+  "python_modules": {
+    "fastapi": "0.141.1",
+    "uvicorn": "0.52.4",
+    "flask": "3.1.2",
+    "pydantic": "2.12.5",
+    "starlette": "1.6.0",
+    "joblib": "1.5.3",
+    "sklearn": "1.8.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.2",
+    "xgboost": "3.4.1"
+  },
+  "net_pypi": {
+    "ok": true,
+    "status": 200
+  },
+  "net_npm": {
+    "ok": true,
+    "status": 200
+  },
+  "net_generic": {
+    "ok": true,
+    "status": 200
+  }
+}

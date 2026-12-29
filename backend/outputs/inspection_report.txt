@@ -1,0 +1,433 @@
+
+==============================================================================
+ENVIRONMENT / PACKAGE CHECK
+==============================================================================
+  [ok]      pandas       2.3.3
+  [ok]      numpy        2.4.2
+  [ok]      sklearn      1.8.0
+  [ok]      scipy        1.17.0
+  [ok]      matplotlib   3.10.8
+  [MISSING] seaborn      (ModuleNotFoundError)
+  [MISSING] plotly       (ModuleNotFoundError)
+  [ok]      streamlit    1.54.0
+  [ok]      joblib       1.5.3
+  [MISSING] xgboost      (ModuleNotFoundError)
+  [MISSING] shap         (ModuleNotFoundError)
+
+==============================================================================
+LOCATE DATASET
+==============================================================================
+Found dataset at: C:\Users\USER\Downloads\india_housing_prices.csv
+File size: 41.11 MB
+Copied dataset -> C:\Users\USER\Downloads\House Price Prediction\data\india_housing_prices.csv
+
+==============================================================================
+SHAPE
+==============================================================================
+Rows: 250,000   Columns: 23
+
+==============================================================================
+COLUMN NAMES
+==============================================================================
+   0. ID
+   1. State
+   2. City
+   3. Locality
+   4. Property_Type
+   5. BHK
+   6. Size_in_SqFt
+   7. Price_in_Lakhs
+   8. Price_per_SqFt
+   9. Year_Built
+  10. Furnished_Status
+  11. Floor_No
+  12. Total_Floors
+  13. Age_of_Property
+  14. Nearby_Schools
+  15. Nearby_Hospitals
+  16. Public_Transport_Accessibility
+  17. Parking_Space
+  18. Security
+  19. Amenities
+  20. Facing
+  21. Owner_Type
+  22. Availability_Status
+
+==============================================================================
+DATA TYPES
+==============================================================================
+  ID                               int64
+  State                            object
+  City                             object
+  Locality                         object
+  Property_Type                    object
+  BHK                              int64
+  Size_in_SqFt                     int64
+  Price_in_Lakhs                   float64
+  Price_per_SqFt                   float64
+  Year_Built                       int64
+  Furnished_Status                 object
+  Floor_No                         int64
+  Total_Floors                     int64
+  Age_of_Property                  int64
+  Nearby_Schools                   int64
+  Nearby_Hospitals                 int64
+  Public_Transport_Accessibility   object
+  Parking_Space                    object
+  Security                         object
+  Amenities                        object
+  Facing                           object
+  Owner_Type                       object
+  Availability_Status              object
+
+==============================================================================
+FIRST 10 ROWS
+==============================================================================
+   ID         State        City      Locality      Property_Type  BHK  Size_in_SqFt  Price_in_Lakhs  Price_per_SqFt  Year_Built Furnished_Status  Floor_No  Total_Floors  Age_of_Property  Nearby_Schools  Nearby_Hospitals Public_Transport_Accessibility Parking_Space Security                                 Amenities Facing Owner_Type Availability_Status
+0   1    Tamil Nadu     Chennai   Locality_84          Apartment    1          4740          489.76            0.10        1990        Furnished        22             1               35              10                 3                           High            No       No  Playground, Gym, Garden, Pool, Clubhouse   West      Owner       Ready_to_Move
+1   2   Maharashtra        Pune  Locality_490  Independent House    3          2364          195.52            0.08        2008      Unfurnished        21            20               17               8                 1                            Low            No      Yes  Playground, Clubhouse, Pool, Gym, Garden  North    Builder  Under_Construction
+2   3        Punjab    Ludhiana  Locality_167          Apartment    2          3642          183.79            0.05        1997   Semi-furnished        19            27               28               9                 8                            Low           Yes       No          Clubhouse, Pool, Playground, Gym  South     Broker       Ready_to_Move
+3   4     Rajasthan     Jodhpur  Locality_393  Independent House    2          2741          300.29            0.11        1991        Furnished        21            26               34               5                 7                           High           Yes      Yes  Playground, Clubhouse, Gym, Pool, Garden  North    Builder       Ready_to_Move
+4   5     Rajasthan      Jaipur  Locality_466              Villa    4          4823          182.90            0.04        2002   Semi-furnished         3             2               23               4                 9                            Low            No      Yes  Playground, Garden, Gym, Pool, Clubhouse   East    Builder       Ready_to_Move
+5   6   West Bengal    Durgapur  Locality_246          Apartment    4          3500          135.28            0.04        2020   Semi-furnished        27             1                5               7                 7                            Low           Yes      Yes                     Playground, Clubhouse   West     Broker       Ready_to_Move
+6   7    Tamil Nadu  Coimbatore  Locality_254  Independent House    3          4826          318.12            0.07        2016        Furnished        16             5                9               3                 6                           High            No      Yes             Clubhouse, Garden, Playground  North    Builder  Under_Construction
+7   8  Chhattisgarh    Bilaspur  Locality_490  Independent House    5          4252          141.39            0.03        2021      Unfurnished        24             4                4              10                10                           High           Yes      Yes          Gym, Pool, Clubhouse, Playground  North    Builder  Under_Construction
+8   9         Delhi   New Delhi  Locality_232              Villa    4          2678          189.16            0.07        2003   Semi-furnished        23            16               22               7                 5                            Low            No      Yes             Garden, Clubhouse, Playground  South     Broker  Under_Construction
+9  10     Jharkhand      Ranchi  Locality_122              Villa    2          1393          187.42            0.13        2011      Unfurnished         6            13               14               3                 3                           High           Yes       No        Clubhouse, Playground, Garden, Gym   East      Owner       Ready_to_Move
+
+==============================================================================
+LAST 10 ROWS
+==============================================================================
+            ID       State       City      Locality      Property_Type  BHK  Size_in_SqFt  Price_in_Lakhs  Price_per_SqFt  Year_Built Furnished_Status  Floor_No  Total_Floors  Age_of_Property  Nearby_Schools  Nearby_Hospitals Public_Transport_Accessibility Parking_Space Security                                 Amenities Facing Owner_Type Availability_Status
+249990  249991   Jharkhand     Ranchi  Locality_403              Villa    3          1261          307.44            0.24        2019   Semi-furnished        21            13                6              10                 9                         Medium           Yes       No                     Clubhouse, Playground   East      Owner  Under_Construction
+249991  249992     Haryana  Faridabad  Locality_143  Independent House    3          3277          495.99            0.15        2009      Unfurnished        14            24               16               2                 6                            Low           Yes      Yes  Garden, Gym, Clubhouse, Playground, Pool  South    Builder  Under_Construction
+249992  249993       Delhi     Dwarka   Locality_83          Apartment    1          3408          225.27            0.07        2003        Furnished        20            15               22               9                 4                            Low           Yes      Yes  Pool, Playground, Gym, Garden, Clubhouse   East    Builder       Ready_to_Move
+249993  249994      Odisha    Cuttack  Locality_280  Independent House    5          4873           79.73            0.02        1992   Semi-furnished         2            10               33              10                 8                         Medium            No      Yes              Clubhouse, Garden, Gym, Pool  North    Builder       Ready_to_Move
+249994  249995   Telangana   Warangal  Locality_313          Apartment    3          3020           97.98            0.03        2005        Furnished         2            21               20               5                 4                            Low           Yes      Yes                   Pool, Clubhouse, Garden   West    Builder  Under_Construction
+249995  249996     Gujarat  Ahmedabad  Locality_187  Independent House    5          1995          274.75            0.14        1995        Furnished        19             7               30               8                 6                            Low            No       No  Playground, Garden, Gym, Clubhouse, Pool   East     Broker  Under_Construction
+249996  249997  Tamil Nadu    Chennai  Locality_348          Apartment    1          2293           13.40            0.01        2013   Semi-furnished        15            25               12               8                10                            Low            No       No                                Playground  South     Broker       Ready_to_Move
+249997  249998   Telangana   Warangal  Locality_225              Villa    4          2910          236.94            0.08        2003        Furnished        21            30               22              10                 4                           High           Yes      Yes                                Playground  South    Builder  Under_Construction
+249998  249999      Odisha    Cuttack  Locality_138              Villa    1          1149          141.66            0.12        2007      Unfurnished        14            11               18               3                 7                            Low           Yes      Yes                     Playground, Gym, Pool  South      Owner       Ready_to_Move
+249999  250000     Haryana    Gurgaon  Locality_268  Independent House    3          4313          199.69            0.05        1990   Semi-furnished        22            28               35              10                 6                         Medium            No       No                               Gym, Garden  South      Owner  Under_Construction
+
+==============================================================================
+MISSING VALUES (count / pct)
+==============================================================================
+  ID                                        0  (  0.00%)
+  State                                     0  (  0.00%)
+  City                                      0  (  0.00%)
+  Locality                                  0  (  0.00%)
+  Property_Type                             0  (  0.00%)
+  BHK                                       0  (  0.00%)
+  Size_in_SqFt                              0  (  0.00%)
+  Price_in_Lakhs                            0  (  0.00%)
+  Price_per_SqFt                            0  (  0.00%)
+  Year_Built                                0  (  0.00%)
+  Furnished_Status                          0  (  0.00%)
+  Floor_No                                  0  (  0.00%)
+  Total_Floors                              0  (  0.00%)
+  Age_of_Property                           0  (  0.00%)
+  Nearby_Schools                            0  (  0.00%)
+  Nearby_Hospitals                          0  (  0.00%)
+  Public_Transport_Accessibility            0  (  0.00%)
+  Parking_Space                             0  (  0.00%)
+  Security                                  0  (  0.00%)
+  Amenities                                 0  (  0.00%)
+  Facing                                    0  (  0.00%)
+  Owner_Type                                0  (  0.00%)
+  Availability_Status                       0  (  0.00%)
+Total missing cells: 0
+
+==============================================================================
+DUPLICATE ROWS
+==============================================================================
+Fully duplicated rows (all columns): 0
+Duplicated rows ignoring ['ID']: 0
+
+==============================================================================
+NUMERICAL STATISTICS
+==============================================================================
+Numeric columns (11): ['ID', 'BHK', 'Size_in_SqFt', 'Price_in_Lakhs', 'Price_per_SqFt', 'Year_Built', 'Floor_No', 'Total_Floors', 'Age_of_Property', 'Nearby_Schools', 'Nearby_Hospitals']
+                     count           mean           std     min       25%        50%        75%        max
+ID                250000.0  125000.500000  72168.927986     1.0  62500.75  125000.50  187500.25  250000.00
+BHK               250000.0       2.999396      1.415521     1.0      2.00       3.00       4.00       5.00
+Size_in_SqFt      250000.0    2749.813216   1300.606954   500.0   1623.00    2747.00    3874.00    5000.00
+Price_in_Lakhs    250000.0     254.586854    141.349921    10.0    132.55     253.87     376.88     500.00
+Price_per_SqFt    250000.0       0.130597      0.130747     0.0      0.05       0.09       0.16       0.99
+Year_Built        250000.0    2006.520012      9.808575  1990.0   1998.00    2007.00    2015.00    2023.00
+Floor_No          250000.0      14.966800      8.948047     0.0      7.00      15.00      23.00      30.00
+Total_Floors      250000.0      15.503004      8.671618     1.0      8.00      15.00      23.00      30.00
+Age_of_Property   250000.0      18.479988      9.808575     2.0     10.00      18.00      27.00      35.00
+Nearby_Schools    250000.0       5.499860      2.878639     1.0      3.00       5.00       8.00      10.00
+Nearby_Hospitals  250000.0       5.498016      2.871860     1.0      3.00       5.00       8.00      10.00
+
+==============================================================================
+CATEGORICAL STATISTICS
+==============================================================================
+Categorical/object columns (12): ['State', 'City', 'Locality', 'Property_Type', 'Furnished_Status', 'Public_Transport_Accessibility', 'Parking_Space', 'Security', 'Amenities', 'Facing', 'Owner_Type', 'Availability_Status']
+                                 count unique                 top    freq
+State                           250000     20              Odisha   12681
+City                            250000     42          Coimbatore    6461
+Locality                        250000    500        Locality_296     567
+Property_Type                   250000      3               Villa   83744
+Furnished_Status                250000      3         Unfurnished   83408
+Public_Transport_Accessibility  250000      3                High   83705
+Parking_Space                   250000      2                  No  125456
+Security                        250000      2                 Yes  125233
+Amenities                       250000    325                Pool   10218
+Facing                          250000      4                West   62757
+Owner_Type                      250000      3              Broker   83479
+Availability_Status             250000      2  Under_Construction  125035
+
+==============================================================================
+UNIQUE VALUES PER COLUMN
+==============================================================================
+  ID                                250,000 unique
+  State                                  20 unique
+  City                                   42 unique
+  Locality                              500 unique
+  Property_Type                           3 unique
+  BHK                                     5 unique
+  Size_in_SqFt                        4,501 unique
+  Price_in_Lakhs                     48,700 unique
+  Price_per_SqFt                        100 unique
+  Year_Built                             34 unique
+  Furnished_Status                        3 unique
+  Floor_No                               31 unique
+  Total_Floors                           30 unique
+  Age_of_Property                        34 unique
+  Nearby_Schools                         10 unique
+  Nearby_Hospitals                       10 unique
+  Public_Transport_Accessibility          3 unique
+  Parking_Space                           2 unique
+  Security                                2 unique
+  Amenities                             325 unique
+  Facing                                  4 unique
+  Owner_Type                              3 unique
+  Availability_Status                     2 unique
+
+==============================================================================
+CATEGORICAL VALUE COUNTS (top 20 each)
+==============================================================================
+
+-- State (nunique=20) --
+State
+Odisha            12681
+Tamil Nadu        12629
+West Bengal       12622
+Gujarat           12578
+Delhi             12552
+Telangana         12539
+Maharashtra       12533
+Punjab            12516
+Uttar Pradesh     12508
+Uttarakhand       12501
+Assam             12496
+Kerala            12487
+Jharkhand         12480
+Andhra Pradesh    12462
+Chhattisgarh      12456
+Madhya Pradesh    12451
+Karnataka         12424
+Rajasthan         12402
+Bihar             12369
+Haryana           12314
+
+-- City (nunique=42) --
+City
+Coimbatore     6461
+Ahmedabad      6411
+Silchar        6404
+Durgapur       6387
+Cuttack        6358
+Vijayawada     6344
+Jamshedpur     6335
+Bhubaneswar    6323
+New Delhi      6306
+Kochi          6305
+Ludhiana       6295
+Bhopal         6284
+Hyderabad      6273
+Noida          6271
+Haridwar       6267
+Warangal       6266
+Bilaspur       6263
+Dwarka         6246
+Lucknow        6237
+Kolkata        6235
+
+-- Locality (nunique=500) --
+Locality
+Locality_296    567
+Locality_316    562
+Locality_297    561
+Locality_313    560
+Locality_321    558
+Locality_11     555
+Locality_405    555
+Locality_496    551
+Locality_224    548
+Locality_193    548
+Locality_238    546
+Locality_396    543
+Locality_105    542
+Locality_218    542
+Locality_80     540
+Locality_438    540
+Locality_303    538
+Locality_440    538
+Locality_10     538
+Locality_447    538
+
+-- Property_Type (nunique=3) --
+Property_Type
+Villa                83744
+Independent House    83300
+Apartment            82956
+
+-- Furnished_Status (nunique=3) --
+Furnished_Status
+Unfurnished       83408
+Semi-furnished    83374
+Furnished         83218
+
+-- Public_Transport_Accessibility (nunique=3) --
+Public_Transport_Accessibility
+High      83705
+Low       83287
+Medium    83008
+
+-- Parking_Space (nunique=2) --
+Parking_Space
+No     125456
+Yes    124544
+
+-- Security (nunique=2) --
+Security
+Yes    125233
+No     124767
+
+-- Amenities (nunique=325) --
+Amenities
+Pool                     10218
+Clubhouse                10010
+Garden                   10006
+Gym                       9938
+Playground                9934
+Pool, Playground          2545
+Gym, Pool                 2534
+Garden, Clubhouse         2524
+Gym, Playground           2524
+Playground, Gym           2519
+Clubhouse, Playground     2516
+Playground, Clubhouse     2506
+Garden, Gym               2504
+Gym, Garden               2500
+Garden, Playground        2498
+Clubhouse, Garden         2497
+Gym, Clubhouse            2496
+Pool, Clubhouse           2495
+Playground, Garden        2481
+Clubhouse, Gym            2470
+
+-- Facing (nunique=4) --
+Facing
+West     62757
+North    62637
+South    62337
+East     62269
+
+-- Owner_Type (nunique=3) --
+Owner_Type
+Broker     83479
+Owner      83268
+Builder    83253
+
+-- Availability_Status (nunique=2) --
+Availability_Status
+Under_Construction    125035
+Ready_to_Move         124965
+
+==============================================================================
+ID-LIKE, CONSTANT & SUSPICIOUS COLUMNS
+==============================================================================
+Columns unique for every row (likely IDs): ['ID']
+Constant columns: []
+
+==============================================================================
+TARGET IDENTIFICATION
+==============================================================================
+Price-like columns: ['Price_in_Lakhs', 'Price_per_SqFt']
+==> Chosen target column: Price_in_Lakhs
+Target dtype: float64
+Target min/median/mean/max: 10.00 / 253.87 / 254.59 / 500.00
+Target skewness: 0.0082  (|skew|>1 => transform useful)
+Target skewness after log1p: -1.2206
+Negative or zero target values: 0
+
+==============================================================================
+DATA-LEAKAGE / DERIVED-COLUMN CHECK
+==============================================================================
+corr(Price_per_SqFt, Price_in_Lakhs/Size_in_SqFt) = 0.9998
+median ratio Price_per_SqFt / (Price_in_Lakhs/Size) = 1.0002
+corr(Price_per_SqFt * Size_in_SqFt, Price_in_Lakhs) = 0.9981
+*** LEAKAGE: Price_per_SqFt is a direct function of the target. EXCLUDE it.
+Year_Built + Age_of_Property: min=2025 max=2025 median=2025.0 (constant => Age = ref_year - Year_Built)
+
+==============================================================================
+OUTLIER ANALYSIS (IQR rule, numeric columns)
+==============================================================================
+  ID                       outliers=       0 ( 0.00%) bounds=[-124998.50, 374999.50]
+  BHK                      outliers=       0 ( 0.00%) bounds=[-1.00, 7.00]
+  Size_in_SqFt             outliers=       0 ( 0.00%) bounds=[-1753.50, 7250.50]
+  Price_in_Lakhs           outliers=       0 ( 0.00%) bounds=[-233.94, 743.38]
+  Price_per_SqFt           outliers=  20,020 ( 8.01%) bounds=[-0.12, 0.33]
+  Year_Built               outliers=       0 ( 0.00%) bounds=[1972.50, 2040.50]
+  Floor_No                 outliers=       0 ( 0.00%) bounds=[-17.00, 47.00]
+  Total_Floors             outliers=       0 ( 0.00%) bounds=[-14.50, 45.50]
+  Age_of_Property          outliers=       0 ( 0.00%) bounds=[-15.50, 52.50]
+  Nearby_Schools           outliers=       0 ( 0.00%) bounds=[-4.50, 15.50]
+  Nearby_Hospitals         outliers=       0 ( 0.00%) bounds=[-4.50, 15.50]
+
+==============================================================================
+LOCATION GRANULARITY
+==============================================================================
+  State        nunique=20
+  City         nunique=42
+  Locality     nunique=500
+Location is available at State / City / Locality levels.
+
+==============================================================================
+CURRENCY / UNITS
+==============================================================================
+Target 'Price_in_Lakhs' is expressed in Indian Lakhs (1 Lakh = 100,000 INR).
+
+==============================================================================
+AUTO DATA DICTIONARY -> outputs/data_dictionary.csv
+==============================================================================
+                        column   dtype            role  n_unique  missing_pct                                  example
+                            ID   int64              id    250000          0.0                                        1
+                         State  object     categorical        20          0.0                               Tamil Nadu
+                          City  object     categorical        42          0.0                                  Chennai
+                      Locality  object     categorical       500          0.0                              Locality_84
+                 Property_Type  object     categorical         3          0.0                                Apartment
+                           BHK   int64         numeric         5          0.0                                        1
+                  Size_in_SqFt   int64         numeric      4501          0.0                                     4740
+                Price_in_Lakhs float64          target     48700          0.0                                   489.76
+                Price_per_SqFt float64 leakage/exclude       100          0.0                                      0.1
+                    Year_Built   int64         numeric        34          0.0                                     1990
+              Furnished_Status  object     categorical         3          0.0                                Furnished
+                      Floor_No   int64         numeric        31          0.0                                       22
+                  Total_Floors   int64         numeric        30          0.0                                        1
+               Age_of_Property   int64         numeric        34          0.0                                       35
+                Nearby_Schools   int64         numeric        10          0.0                                       10
+              Nearby_Hospitals   int64         numeric        10          0.0                                        3
+Public_Transport_Accessibility  object     categorical         3          0.0                                     High
+                 Parking_Space  object     categorical         2          0.0                                       No
+                      Security  object     categorical         2          0.0                                       No
+                     Amenities  object     categorical       325          0.0 Playground, Gym, Garden, Pool, Clubhouse
+                        Facing  object     categorical         4          0.0                                     West
+                    Owner_Type  object     categorical         3          0.0                                    Owner
+           Availability_Status  object     categorical         2          0.0                            Ready_to_Move
+
+Saved outputs/data_summary.json

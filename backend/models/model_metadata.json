@@ -1,0 +1,150 @@
+{
+  "created_at": "2026-08-26T23:35:00",
+  "dataset_file": "Indian_House_Data.csv",
+  "target": "price",
+  "target_units": "Lakhs (INR)",
+  "log_target": true,
+  "best_model": "HistGradientBoosting",
+  "best_params": {},
+  "used_tuned": false,
+  "selection": "Ranked by 5-fold CV RMSE; among models within 1 std of the CV leader (GradientBoosting), selected the best held-out RMSE.",
+  "cv_ties": [
+    "GradientBoosting",
+    "HistGradientBoosting",
+    "RandomForest",
+    "XGBoost",
+    "DecisionTree"
+  ],
+  "default_holdout": {
+    "MAE": 22.021799601120666,
+    "MSE": 4803.897712546954,
+    "RMSE": 69.3101559120087,
+    "R2": 0.6946049407716473,
+    "MAPE": 18.138600520336723
+  },
+  "tuned_holdout": {
+    "MAE": 21.744530398098856,
+    "MSE": 4849.448720600504,
+    "RMSE": 69.63798331801765,
+    "R2": 0.6917091562160994,
+    "MAPE": 18.003800969392085
+  },
+  "n_rows_raw": 13320,
+  "n_rows_clean": 9682,
+  "n_train": 7745,
+  "n_test": 1937,
+  "feature_source_cols": [
+    "area_type",
+    "availability",
+    "location",
+    "total_sqft",
+    "bath",
+    "balcony",
+    "bhk"
+  ],
+  "model_features": [
+    "total_sqft",
+    "bath",
+    "balcony",
+    "bhk",
+    "sqft_per_bhk",
+    "bath_per_bhk",
+    "bath_minus_bhk",
+    "total_rooms",
+    "log_sqft",
+    "is_ready",
+    "area_type",
+    "location"
+  ],
+  "numeric_features": [
+    "total_sqft",
+    "bath",
+    "balcony",
+    "bhk",
+    "sqft_per_bhk",
+    "bath_per_bhk",
+    "bath_minus_bhk",
+    "total_rooms",
+    "log_sqft",
+    "is_ready"
+  ],
+  "lowcard_categorical": [
+    "area_type"
+  ],
+  "highcard_categorical": [
+    "location"
+  ],
+  "excluded_leakage": [
+    "price_per_sqft"
+  ],
+  "test_metrics": {
+    "MAE": 22.021799601120666,
+    "MSE": 4803.897712546954,
+    "RMSE": 69.3101559120087,
+    "R2": 0.6946049407716473,
+    "MAPE": 18.138600520336723
+  },
+  "cv_best": {
+    "RMSE_mean": 60.874653874218346,
+    "RMSE_std": 12.018802857809892,
+    "MAE_mean": 20.60954262207302,
+    "MAE_std": 0.8850854871270024,
+    "R2_mean": 0.7163895175713376,
+    "R2_std": 0.06939229542065224
+  },
+  "resid_lower_q": -37.52918597773541,
+  "resid_upper_q": 51.82244103220948,
+  "resid_std": 69.17641121345795,
+  "pi_lower_q": 0.05,
+  "pi_upper_q": 0.95,
+  "top_factors": [
+    {
+      "feature": "total_sqft",
+      "label": "Total area (sq.ft)",
+      "importance": 0.7819000910953209
+    },
+    {
+      "feature": "bhk",
+      "label": "Bedrooms (BHK)",
+      "importance": 0.26777054747088824
+    },
+    {
+      "feature": "location",
+      "label": "Location",
+      "importance": 0.16628422726660602
+    },
+    {
+      "feature": "bath",
+      "label": "Bathrooms",
+      "importance": 0.13090360026778103
+    },
+    {
+      "feature": "balcony",
+      "label": "Balconies",
+      "importance": 0.04842687520155105
+    },
+    {
+      "feature": "area_type",
+      "label": "Area type",
+      "importance": 0.02632896100878454
+    }
+  ],
+  "cleaning_report": {
+    "raw_rows": 13320,
+    "dropped_duplicates": 530,
+    "dropped_missing_essential": 16,
+    "dropped_nonpositive": 0,
+    "dropped_tiny_rooms": 738,
+    "dropped_excess_bath": 9,
+    "dropped_pps_outliers": 2345,
+    "clean_rows": 9682
+  },
+  "versions": {
+    "python": "3.11.9",
+    "sklearn": "1.5.2",
+    "joblib": "1.4.2",
+    "xgboost": "2.1.4",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3"
+  }
+}

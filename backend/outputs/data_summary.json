@@ -1,0 +1,95 @@
+{
+  "raw_shape": [
+    13320,
+    9
+  ],
+  "clean_shape": [
+    9682,
+    11
+  ],
+  "target": "price",
+  "target_units": "Lakhs (INR)",
+  "log_target": true,
+  "cleaning_report": {
+    "raw_rows": 13320,
+    "dropped_duplicates": 530,
+    "dropped_missing_essential": 16,
+    "dropped_nonpositive": 0,
+    "dropped_tiny_rooms": 738,
+    "dropped_excess_bath": 9,
+    "dropped_pps_outliers": 2345,
+    "clean_rows": 9682
+  },
+  "missing_raw_pct": {
+    "area_type": 0.0,
+    "availability": 0.0,
+    "location": 0.01,
+    "size": 0.12,
+    "society": 41.31,
+    "total_sqft": 0.0,
+    "bath": 0.55,
+    "balcony": 4.57,
+    "price": 0.0
+  },
+  "target_stats": {
+    "min": 10.0,
+    "median": 69.0,
+    "mean": 98.72598481718654,
+    "max": 2912.0,
+    "skew_raw": 8.064468821273252,
+    "skew_log1p": 0.8707079679659019
+  },
+  "numeric_describe": {
+    "total_sqft": {
+      "count": 9682.0,
+      "mean": 1813.5106419459,
+      "std": 15314.2936540673,
+      "min": 300.0,
+      "25%": 1110.0,
+      "50%": 1300.0,
+      "75%": 1680.0,
+      "max": 1306800.0
+    },
+    "bath": {
+      "count": 9631.0,
+      "mean": 2.5016093864,
+      "std": 1.0106250215,
+      "min": 1.0,
+      "25%": 2.0,
+      "50%": 2.0,
+      "75%": 3.0,
+      "max": 16.0
+    },
+    "balcony": {
+      "count": 9315.0,
+      "mean": 1.5907675792,
+      "std": 0.8048867025,
+      "min": 0.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 2.0,
+      "max": 3.0
+    },
+    "bhk": {
+      "count": 9682.0,
+      "mean": 2.5940921297,
+      "std": 0.9190329903,
+      "min": 1.0,
+      "25%": 2.0,
+      "50%": 2.0,
+      "75%": 3.0,
+      "max": 16.0
+    },
+    "price": {
+      "count": 9682.0,
+      "mean": 98.7259848172,
+      "std": 114.9446867082,
+      "min": 10.0,
+      "25%": 50.0,
+      "50%": 69.0,
+      "75%": 105.0,
+      "max": 2912.0
+    }
+  },
+  "n_locations": 1211
+}

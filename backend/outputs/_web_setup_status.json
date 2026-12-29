@@ -1,0 +1,11 @@
+{
+  "mode": "install",
+  "state": "done",
+  "rc": 0,
+  "steps": [
+    {
+      "cmd": "npm install",
+      "rc": 0
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "model": "HistGradientBoosting",
+  "used_tuned": false,
+  "best_params": {},
+  "tuned_params": {
+    "max_leaf_nodes": 31,
+    "max_iter": 300,
+    "learning_rate": 0.03,
+    "l2_regularization": 0.0
+  },
+  "tuned_cv_rmse": 66.63063388407662,
+  "default_holdout": {
+    "MAE": 22.021799601120666,
+    "MSE": 4803.897712546954,
+    "RMSE": 69.3101559120087,
+    "R2": 0.6946049407716473,
+    "MAPE": 18.138600520336723
+  },
+  "tuned_holdout": {
+    "MAE": 21.744530398098856,
+    "MSE": 4849.448720600504,
+    "RMSE": 69.63798331801765,
+    "R2": 0.6917091562160994,
+    "MAPE": 18.003800969392085
+  }
+}

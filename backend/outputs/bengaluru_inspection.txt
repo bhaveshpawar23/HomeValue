@@ -1,0 +1,159 @@
+Found: C:\Users\USER\Downloads\Indian_House_Data.csv (0.94 MB)
+Copied -> C:\Users\USER\Downloads\House Price Prediction\data\Indian_House_Data.csv
+
+==============================================================================
+SHAPE
+==============================================================================
+(13320, 9)
+
+==============================================================================
+COLUMNS/DTYPES
+==============================================================================
+  area_type      object
+  availability   object
+  location       object
+  size           object
+  society        object
+  total_sqft     object
+  bath           float64
+  balcony        float64
+  price          float64
+
+==============================================================================
+HEAD
+==============================================================================
+              area_type   availability                  location       size  society total_sqft  bath  balcony   price
+0  Super built-up  Area         19-Dec  Electronic City Phase II      2 BHK  Coomee        1056   2.0      1.0   39.07
+1            Plot  Area  Ready To Move          Chikka Tirupathi  4 Bedroom  Theanmp       2600   5.0      3.0  120.00
+2        Built-up  Area  Ready To Move               Uttarahalli      3 BHK      NaN       1440   2.0      3.0   62.00
+3  Super built-up  Area  Ready To Move        Lingadheeranahalli      3 BHK  Soiewre       1521   3.0      1.0   95.00
+4  Super built-up  Area  Ready To Move                  Kothanur      2 BHK      NaN       1200   2.0      1.0   51.00
+5  Super built-up  Area  Ready To Move                Whitefield      2 BHK  DuenaTa       1170   2.0      1.0   38.00
+6  Super built-up  Area         18-May          Old Airport Road      4 BHK  Jaades        2732   4.0      NaN  204.00
+7  Super built-up  Area  Ready To Move              Rajaji Nagar      4 BHK  Brway G       3300   4.0      NaN  600.00
+
+==============================================================================
+MISSING (count / pct)
+==============================================================================
+  area_type           0 ( 0.00%)
+  availability        0 ( 0.00%)
+  location            1 ( 0.01%)
+  size               16 ( 0.12%)
+  society          5502 (41.31%)
+  total_sqft          0 ( 0.00%)
+  bath               73 ( 0.55%)
+  balcony           609 ( 4.57%)
+  price               0 ( 0.00%)
+
+==============================================================================
+DUPLICATES
+==============================================================================
+full dup rows: 529
+
+==============================================================================
+NUNIQUE
+==============================================================================
+  area_type           4
+  availability       81
+  location         1305
+  size               31
+  society          2688
+  total_sqft       2117
+  bath               19
+  balcony             4
+  price            1994
+
+==============================================================================
+CATEGORICAL VALUE COUNTS (top)
+==============================================================================
+
+-- area_type (nunique=4) --
+area_type
+Super built-up  Area    8790
+Built-up  Area          2418
+Plot  Area              2025
+Carpet  Area              87
+
+-- availability (nunique=81) --
+availability
+Ready To Move    10581
+18-Dec             307
+18-May             295
+18-Apr             271
+18-Aug             200
+19-Dec             185
+18-Jul             143
+18-Mar             131
+18-Jun              99
+20-Dec              98
+21-Dec              93
+19-Mar              88
+18-Feb              62
+18-Nov              47
+18-Jan              43
+
+-- size (nunique=31) --
+size
+2 BHK        5199
+3 BHK        4310
+4 Bedroom     826
+4 BHK         591
+3 Bedroom     547
+1 BHK         538
+2 Bedroom     329
+5 Bedroom     297
+6 Bedroom     191
+1 Bedroom     105
+8 Bedroom      84
+7 Bedroom      83
+5 BHK          59
+9 Bedroom      46
+6 BHK          30
+
+location nunique = 1305 (HIGH cardinality)
+top locations:
+location
+Whitefield               540
+Sarjapur  Road           399
+Electronic City          302
+Kanakpura Road           273
+Thanisandra              234
+Yelahanka                213
+Uttarahalli              186
+Hebbal                   177
+Marathahalli             175
+Raja Rajeshwari Nagar    171
+
+society nunique = 2688, missing 41.3%
+
+==============================================================================
+TARGET: price (Lakhs)
+==============================================================================
+min/median/mean/max = 8.0/72.0/112.57/3600.0
+skewness = 8.064  | after log1p = 0.856
+
+==============================================================================
+total_sqft PARSING ANALYSIS
+==============================================================================
+directly numeric: 13073 / 13320
+parseable after cleaning: 13320 / 13320
+examples of non-numeric total_sqft: ['2100 - 2850', '3010 - 3410', '2957 - 3450', '3067 - 8156', '1042 - 1105', '1145 - 1340', '1015 - 1540', '1520 - 1740', '34.46Sq. Meter', '1195 - 1440', '1200 - 2400', '4125Perch']
+
+==============================================================================
+SIGNAL CHECK (minimal clean + baseline models)
+==============================================================================
+rows after dropping null price/sqft/bhk: 13304
+price_per_sqft: median=5433 p99=23718
+bhk vs total_sqft sanity: rows with sqft/bhk < 300: 748
+
+Pearson corr with price:
+price         1.000000
+bath          0.456345
+bhk           0.398292
+balcony       0.120355
+total_sqft    0.048978
+
+[LinearRegression] R2=0.2049 MAE=54.93 lakh (0.1s)
+
+[RandomForest] R2=0.6248 MAE=33.23 lakh (0.6s)
+[RF log-target] R2=0.6267 MAE=31.55 lakh

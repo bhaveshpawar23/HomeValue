@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.venv*/
+__pycache__/
+*.pyc
+.env
+outputs/_runner_status.json
+outputs/_env_probe.json
+outputs/_web_setup_status.json

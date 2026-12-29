@@ -1,0 +1,7 @@
+{
+  "model": "HistGradientBoosting",
+  "MAE": 22.02,
+  "RMSE": 69.31,
+  "R2": 0.6946,
+  "MAPE": 18.14
+}

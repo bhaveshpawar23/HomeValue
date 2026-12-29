@@ -1,0 +1,12 @@
+column,dtype,role,description
+area_type,object,feature-source,Type of area measurement (Super built-up / Built-up / Plot / Carpet)
+availability,object,feature-source,Ready-to-move or a possession date
+location,object,feature-source,Locality within Bengaluru (high cardinality)
+size,object,dropped,Configuration text e.g. '2 BHK' / '4 Bedroom' -> parsed to `bhk`
+society,object,dropped,Housing society name (41% missing) -> dropped
+total_sqft,object,feature-source,Total area; raw values include ranges & non-sqft units -> parsed to sq.ft
+bath,float64,feature-source,Number of bathrooms
+balcony,float64,feature-source,Number of balconies
+price,float64,target,"TARGET: price in Indian Lakhs (1 Lakh = 100,000 INR)"
+bhk,float64(engineered),feature-source,Bedrooms (engineered from `size`)
+price_per_sqft,float64(engineered),dropped/leakage,price/area (display & cleaning only) -> EXCLUDED from features (leakage)
